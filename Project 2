@@ -1,0 +1,177 @@
+# ============================================================
+#              SMART STUDENT ASSISTANT
+#                 MINI PROJECT
+# ============================================================
+
+import datetime
+import calendar
+import pandas as pd
+import matplotlib.pyplot as plt
+import pywhatkit
+import webbrowser
+import random
+
+# ============================================================
+# CURRENT DATE AND TIME
+# ============================================================
+
+now = datetime.datetime.now()
+
+print("===================================")
+print("      SMART STUDENT ASSISTANT")
+print("===================================")
+
+print("\nCurrent Date and Time:")
+print(now.strftime("%d-%m-%Y %H:%M:%S"))
+
+# ============================================================
+# DISPLAY CURRENT MONTH CALENDAR
+# ============================================================
+
+year = now.year
+month = now.month
+
+print("\nCurrent Month Calendar:\n")
+
+print(calendar.month(year, month))
+
+# ============================================================
+# TASK MANAGEMENT USING USER INPUT
+# ============================================================
+
+task_list = []
+status_list = []
+
+n = int(input("\nEnter Number of Tasks: "))
+
+for i in range(n):
+
+    print(f"\nEnter Details for Task {i+1}")
+
+    task = input("Enter Task Name: ")
+    status = input("Enter Status (Completed/Pending): ")
+
+    task_list.append(task)
+    status_list.append(status)
+
+tasks = {
+    "Task": task_list,
+    "Status": status_list
+}
+
+df = pd.DataFrame(tasks)
+
+print("\n===================================")
+print("         STUDENT TASK LIST")
+print("===================================")
+
+print(df)
+
+# ============================================================
+# TASK PROGRESS CHART
+# ============================================================
+
+completed = df[df["Status"].str.lower() == "completed"].shape[0]
+
+pending = df[df["Status"].str.lower() == "pending"].shape[0]
+
+labels = ["Completed", "Pending"]
+
+values = [completed, pending]
+
+plt.bar(labels, values)
+
+plt.title("Student Task Progress")
+
+plt.xlabel("Task Status")
+
+plt.ylabel("Number of Tasks")
+
+plt.show()
+
+# ============================================================
+# OPEN EDUCATIONAL WEBSITE
+# ============================================================
+
+choice = input("\nDo You Want to Open YouTube for Study? (yes/no): ")
+
+if choice.lower() == "yes":
+
+    webbrowser.open("https://www.youtube.com")
+
+    print("Opening YouTube...")
+
+else:
+
+    print("YouTube Not Opened")
+
+# ============================================================
+# WHATSAPP REMINDER
+# ============================================================
+
+send = input("\nDo You Want to Send WhatsApp Reminder? (yes/no): ")
+
+if send.lower() == "yes":
+
+    phone = input("Enter Phone Number with Country Code: ")
+
+    message = input("Enter Reminder Message: ")
+
+    hour = int(input("Enter Hour (24-hour format): "))
+
+    minute = int(input("Enter Minute: "))
+
+    pywhatkit.sendwhatmsg(phone, message, hour, minute)
+
+    print("WhatsApp Reminder Scheduled")
+
+else:
+
+    print("Reminder Not Sent")
+
+# ============================================================
+# MOTIVATIONAL QUOTES
+# ============================================================
+
+quotes = [
+    "Success comes from hard work.",
+    "Practice makes perfect.",
+    "Never stop learning.",
+    "Believe in yourself.",
+    "Study today for a better tomorrow."
+]
+
+print("\n===================================")
+print("       MOTIVATIONAL QUOTE")
+print("===================================")
+
+print(random.choice(quotes))
+
+# ============================================================
+# ATTENDANCE CALCULATOR
+# ============================================================
+
+total_classes = int(input("\nEnter Total Classes: "))
+
+attended_classes = int(input("Enter Attended Classes: "))
+
+attendance = (attended_classes / total_classes) * 100
+
+print("Attendance Percentage =", round(attendance, 2), "%")
+
+if attendance >= 75:
+
+    print("Good Attendance")
+
+else:
+
+    print("Attendance is Low")
+
+# ============================================================
+# THANK YOU MESSAGE
+# ============================================================
+
+print("\n===================================")
+print(" Thank You for Using")
+print(" SMART STUDENT ASSISTANT")
+print("===================================")
